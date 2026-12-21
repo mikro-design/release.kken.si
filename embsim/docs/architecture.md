@@ -15,7 +15,7 @@ embsim-gdb    the remote serial protocol stub and the terminal debugger
 embsim-opt    hotspots, features, classification, cases, the knowledge store,
               validation, experiments
 embsim-diff   random sequence generation and the reference bridges
-embsim-cli    argument parsing, session setup, and the five binaries
+embsim-cli    argument parsing, session setup, and `embsim` and the development tools
 ```
 
 The dependency graph is acyclic and shallow:

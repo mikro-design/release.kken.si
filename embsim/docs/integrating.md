@@ -7,32 +7,23 @@ can parse, and a clear statement of what the numbers do and do not mean.
 
 ## Get a binary, not a build
 
-Pin a release. A number that cannot be traced to a version is not evidence:
+Pin a release. A number that cannot be traced to a version is not evidence.
+Releases are public at
+[mikro-design/release.kken.si](https://github.com/mikro-design/release.kken.si/releases),
+tagged `embsim-v<version>`; no token is needed:
 
 ```bash
-gh release download v0.2.1 --repo mikro-design/embsim -p 'embsim-linux-x86_64.tar.gz*'
+base=https://github.com/mikro-design/release.kken.si/releases/download/embsim-v0.3.0
+curl -fsSLO "$base/embsim-linux-x86_64.tar.gz"
+curl -fsSLO "$base/embsim-linux-x86_64.tar.gz.sha256"
 sha256sum -c embsim-linux-x86_64.tar.gz.sha256
 tar xzf embsim-linux-x86_64.tar.gz
 ./embsim-linux-x86_64/embsim --version
 ```
 
 Verify before unpacking rather than after. A tarball that fails its own
-checksum is not something to run and then check.
-
-While the repository is private, the browser download URL returns **404**
-without credentials — which reads as a missing file rather than a missing
-token, and costs an afternoon if you take it at face value. The asset endpoint
-is the one that works:
-
-```bash
-id=$(gh api repos/mikro-design/embsim/releases/tags/v0.2.1 \
-     --jq '.assets[] | select(.name == "embsim-linux-x86_64.tar.gz") | .id')
-gh api -H "Accept: application/octet-stream" \
-     "repos/mikro-design/embsim/releases/assets/$id" > embsim-linux-x86_64.tar.gz
-```
-
-Either way needs a token with read access. Record the version you resolved in
-whatever log holds the results.
+checksum is not something to run and then check. Record the version you
+resolved in whatever log holds the results.
 
 ## Configure the machine in one file
 

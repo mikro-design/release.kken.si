@@ -1,12 +1,12 @@
 # The optimisation pipeline
 
-`embsim-optpipe` answers two questions about a firmware image: where did the
+`embsim profile` answers two questions about a firmware image: where did the
 run spend itself, and what kind of problem is that code. It is measurement
 first — every claim it makes is traceable to a number it prints — and advice
 second.
 
 ```text
-$ embsim-optpipe --top=3 firmware.elf
+$ embsim profile --top=3 firmware.elf
 34261 instructions, 34902 cycles, 40 basic blocks entered (heuristic classifier)
 
 main: 85.18% of the run, compute_bound_alu_heavy (confidence 0.65)
@@ -140,12 +140,12 @@ suggests, and whether the flags already in the baseline are earning their
 place.
 
 ```bash
-embsim-optpipe firmware.elf --experiment \
+embsim profile firmware.elf --experiment \
   --baseline-flags=config.mk \
   --build-cmd="arm-none-eabi-gcc {flags} -T link.ld -o {out} startup.c main.c" \
   --build-out=build/variant-{id}.elf \
   --correctness-cmd="./run-tests.sh {elf}" \
-  --target=arm
+  --arch=arm
 ```
 
 ```text
@@ -180,7 +180,7 @@ Best accepted: main: remove -funroll-loops (+16.5% speed, +4.3% code)
 
 | | |
 | --- | --- |
-| `--target=rv32\|arm` | Which front end to profile on |
+| `--arch=rv32\|arm` | Which core to profile on (default: read from the ELF) |
 | `--top=N` | How many hotspots to report (default 5) |
 | `--goal=speed\|flash` | What to optimise for (default speed) |
 | `--max-steps=N` | The profiling run's instruction budget |

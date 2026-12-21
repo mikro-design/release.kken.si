@@ -1,12 +1,13 @@
-# The ARM front end
+# The ARM core
 
-`embsim-arm` runs Cortex-M images. By default it models an ARMv7-M Cortex-M3
+`embsim` runs Cortex-M images on this core when the ELF is an Arm one
+(`--arch=arm` when there is no ELF to read). By default it models an ARMv7-M Cortex-M3
 with the DSP extensions and an optional floating-point unit in both
 precisions, which covers the profiles most Cortex-M firmware is built for.
 `--cpu=cortex-m33` selects an ARMv8-M core with the security extension
 instead.
 
-Everything below the decoder is shared with the RV32 front end: the same memory
+Everything below the decoder is shared with the RV32 core: the same memory
 map, the same MMIO bus and stubs, the same capture, replay, assertions,
 coverage, tracing, snapshots, GDB stub, terminal debugger, and RTT. A workflow
 written for one core works on the other.
@@ -317,8 +318,8 @@ the image's base, as the hardware reads them.
 ## Debugging
 
 ```bash
-embsim-arm firmware.elf                  # GDB stub on port 3333
-embsim-arm firmware.elf --debug          # the terminal debugger
+embsim firmware.elf                  # GDB stub on port 3333
+embsim firmware.elf --debug          # the terminal debugger
 ```
 
 ```text

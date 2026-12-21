@@ -259,7 +259,8 @@ particular sequence reached.
 
 ### Gating on it
 
-`embsim-covgate` turns an export into a build failure:
+`embsim-covgate`, a development tool built from this repository (it is not in
+the release archives), turns an export into a build failure:
 
 ```bash
 embsim firmware.elf --run --cov-export=coverage.json
@@ -446,9 +447,9 @@ control block it places there; a host finds the block by scanning for its
 signature. No hardware is involved, which is why it works against a simulator.
 
 ```bash
-embsim-arm firmware.elf --run --rtt              # data on 4444
-embsim-arm firmware.elf --run --rtt-port=9090
-embsim-arm firmware.elf --run --rtt-openocd      # data on 4001, commands on 4444
+embsim firmware.elf --run --rtt              # data on 4444
+embsim firmware.elf --run --rtt-port=9090
+embsim firmware.elf --run --rtt-openocd      # data on 4001, commands on 4444
 ```
 
 Connect with anything that speaks telnet:

@@ -40,7 +40,7 @@ is listed under [Known gaps](#known-gaps) rather than left to be discovered.
 | Performance model | Complete: timing, branch target buffer, and memory-interface models. |
 | Disassembler | Complete for both cores, and wider than the original's. |
 | Coverage gate | Complete, as `embsim-covgate`. |
-| Command-line front ends | Complete: `embsim`, `embsim-arm`, `embsim-bench`, `embsim-optpipe`, `embsim-difftest`, `embsim-covgate`. |
+| Command-line front ends | Complete: `embsim` (both cores, and `embsim profile`), plus the development tools `embsim-bench`, `embsim-difftest` and `embsim-covgate`. |
 
 ## Known gaps
 
@@ -119,7 +119,7 @@ Places where the port does not match the original, on purpose.
   OpenAI, or a local Ollama server. That needs an HTTPS stack, and this
   workspace has no dependencies. What it would have sent -- the case document,
   with the instruction mix, the disassembly, the classification, and the
-  constraints -- is written to a file by `embsim-optpipe`, so the step is a
+  constraints -- is written to a file by `embsim profile`, so the step is a
   `curl` or a paste away rather than absent. The *offline* half of that file is
   a gap rather than a departure, and is listed as one above.
 - **The Python source-coverage gate.** `check_coverage_gate.py` thresholds a

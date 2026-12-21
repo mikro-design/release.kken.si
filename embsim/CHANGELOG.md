@@ -6,6 +6,21 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-21
+
+### Changed
+
+- One `embsim` command runs both RV32 and Cortex-M firmware, choosing the core
+  from the ELF header (`--arch=rv32|arm` when there is no ELF to read, and
+  `--cpu` or `--target` imply Arm). `embsim-arm` is gone.
+- Profiling is `embsim profile`, replacing `embsim-optpipe`; it also reads the
+  core from the ELF.
+- Release archives contain only `embsim`. `embsim-difftest`, `embsim-covgate`
+  and `embsim-bench` are development tools, built from source.
+- Releases are downloaded from the public
+  [release.kken.si](https://github.com/mikro-design/release.kken.si/releases)
+  repository; `docs/integrating.md` no longer needs a token.
+
 ## [0.2.1] - 2026-12-19
 
 ### Added

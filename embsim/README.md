@@ -38,28 +38,31 @@ git clone https://github.com/mikro-design/embsim.git
 cd embsim && cargo build --release      # about ten seconds
 ```
 
-`cargo install --path crates/embsim-cli` puts the tools on your path.
+`cargo install --path crates/embsim-cli` puts `embsim` on your path.
 
-## The tools
+## One command
 
 | | |
 | --- | --- |
-| `embsim` | Run and debug RV32 firmware |
-| `embsim-arm` | The same for ARMv7-M (Cortex-M) |
-| `embsim-optpipe` | Profile a run and say where its time goes, and why |
-| `embsim-difftest` | Compare against Spike or Unicorn, and fuzz both cores |
-| `embsim-covgate` | Fail a build when a run did not reach far enough |
-| `embsim-bench` | Throughput benchmark |
+| `embsim firmware.elf` | Run and debug RV32 (RISC-V) or Arm Cortex-M firmware; the core is read from the ELF |
+| `embsim profile firmware.elf` | Say where a run spends its time, and why |
 
-## Two front ends, one machine underneath
+The release archives contain only `embsim`. The workspace also builds three
+tools for embsim's own development and CI -- `embsim-difftest` (compare
+against Spike or Unicorn, and fuzz both cores), `embsim-covgate` (fail a build
+on too little coverage) and `embsim-bench` (throughput) -- which are not
+shipped.
 
-`embsim` runs RV32 images and `embsim-arm` runs Cortex-M images. Everything
+## Two cores, one machine underneath
+
+`embsim` runs RV32 and Cortex-M images, choosing the core from the ELF header
+(`--arch=rv32|arm` when there is no ELF to read). Everything
 below the decoder is shared — memory map, MMIO bus, stubs, capture, replay,
 assertions, coverage, tracing, snapshots, GDB, RTT — so a workflow written for
 one works on the other.
 
 ```bash
-embsim-arm firmware.elf --target=stm32f4 --run --no-gdb-server
+embsim firmware.elf --target=stm32f4 --run --no-gdb-server
 ```
 
 `--target` installs a chip profile (`generic`, `nrf52`, `stm32f1`, `stm32f4`)
@@ -105,13 +108,13 @@ every commit; a diverged run stops at the first difference and names it.
 
 **Gate on what the tests actually reached.** Runtime coverage counts basic
 blocks, edges, branch outcomes both ways, MMIO registers and exception causes.
-`embsim-covgate` turns that into a build failure.
+`--cov-export` writes it as JSON for CI to check.
 
-**Find the slow part.** `embsim-optpipe` ranks the functions a run spent itself
+**Find the slow part.** `embsim profile` ranks the functions a run spent itself
 in, then reads their instructions rather than just their instruction mix:
 
 ```console
-$ embsim-optpipe --top=1 firmware.elf
+$ embsim profile --top=1 firmware.elf
 main: 85.18% of the run, compute_bound_alu_heavy (confidence 0.65)
 main: Multiply-accumulate inner loop
   [high] Multiply-accumulate inner loop -- load 27%, mul 13%, shift 0%
@@ -226,7 +229,7 @@ make check-clean   # refuse to publish anything carrying a local path
 
 - [Usage guide](docs/usage.md) — every option, with worked examples
 - [ISA support and limits](docs/isa.md)
-- [The ARM front end](docs/arm.md)
+- [The ARM core](docs/arm.md)
 - [Hardware stub format](docs/hw-stubs.md)
 - [The optimisation pipeline](docs/optimisation.md)
 - [Differential testing](docs/differential.md)
