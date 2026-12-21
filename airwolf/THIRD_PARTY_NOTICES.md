@@ -1,6 +1,12 @@
 # Third-party notices
 
-Airwolf's desktop/receiver project license remains `UNLICENSED`; publishing the source does not assign a new general open-source license. The separate native packet worker (`native/src/dissect_main.cpp`, `native/decoder/CMakeLists.txt`) and its source-build/bundling scripts are explicitly licensed GPL-2.0-or-later. Official preview builds are provided for evaluation. Third-party components keep their own licenses and notices.
+Airwolf's own source is licensed under the BSD 3-Clause License (`LICENSE`), copyright Vemund Kval Bakken, except the files listed under [License scope](#license-scope) that keep another license. The separate native packet worker (`native/src/dissect_main.cpp`, `native/decoder/CMakeLists.txt`) links Wireshark's libraries, so the compiled worker is distributed under GPL-2.0-or-later; its Airwolf source files and build scripts are BSD-3-Clause. Official preview builds are provided for evaluation. Third-party components keep their own licenses and notices.
+
+## License scope
+
+`LICENSE` covers Airwolf's own source code. Exceptions keep their own license: files whose `SPDX-License-Identifier` header names another license (`native/lte/phy-fixes.cmake` and `native/lte/viterbi-fix.cmake` carry srsRAN code, AGPL-3.0-or-later; the GPS files marked BSD-2-Clause), patches to upstream projects (`native/decoder/patches/`, `native/lora/patches/`), third-party code and data under `third_party/`, and test fixtures that carry their own license.
+
+Some native workers are built from Airwolf's code together with GPL or AGPL libraries (Wireshark, srsRAN, gr-lora_sdr, FFTW). Each such compiled worker is a combined work distributed under the license named in this file; the Airwolf source files in it remain available under the BSD 3-Clause License.
 
 ## Native receiver libraries
 
@@ -17,7 +23,7 @@ Electron includes its license and Chromium third-party notices with the distribu
 
 ## Native packet decoder
 
-Airwolf includes Wireshark **4.6.9** epan, wiretap and wsutil libraries, built from the checksum-pinned upstream source, and the separate GPL-2.0-or-later `airwolf-decode` worker. Copyright belongs to the Wireshark contributors; the complete GPL and AUTHORS files are included in `resources/native/licenses/`. No Wireshark/TShark executable is included or invoked. The libraries are linked dynamically and remain separate files. Local GPL-2.0-or-later patches in `native/decoder/patches/` correct Zigbee UTF-8 strings, structured attribute values, bounded collection decoding and optional Level Control fields. The build manifest records each patch checksum and the source bundle includes the exact patches.
+Airwolf includes Wireshark **4.6.9** epan, wiretap and wsutil libraries, built from the checksum-pinned upstream source, and the separate GPL-2.0-or-later `airwolf-decode` worker. Copyright belongs to the Wireshark contributors; the complete GPL and AUTHORS files are included in `resources/native/licenses/`. Discovery's device vendor names are looked up in the worker from the tables Wireshark carries: the IEEE Registration Authority's public MAC address listing (© IEEE) and the Bluetooth SIG company identifiers (© Bluetooth SIG, Inc.). Airwolf does not ship its own copy of either table. No Wireshark/TShark executable is included or invoked. The libraries are linked dynamically and remain separate files. Local GPL-2.0-or-later patches in `native/decoder/patches/` correct Zigbee UTF-8 strings, structured attribute values, bounded collection decoding and optional Level Control fields. The build manifest records each patch checksum and the source bundle includes the exact patches.
 
 The `*-native-source.tar.gz` accompanying each installer contains the exact Wireshark archive, worker source, build recipes, dependency source archives/patches and `BUILD.txt`. Keep this archive available with redistributed binaries. `resources/native/licenses/sources.json` records versions, source URLs and checksums where applicable. `scripts/bundle-native-source.mjs` collects source from the installed Homebrew recipes, exact Debian source packages or matching MSYS2 source archives; packaging fails if exact source cannot be obtained.
 
@@ -80,4 +86,4 @@ recording is downloaded separately and is not bundled in the application.
 
 The native `airwolf-iio` worker uses libiio 1.0.0, revision `9a929664fd3effa500430626803ac59ecf2f4ed3`, from <https://github.com/analogdevicesinc/libiio>. The library is LGPL-2.1-or-later; bundled components also carry the MIT notices included in its source. Airwolf builds the USB and network client backends, with no IIOD daemon or compatibility wrapper.
 
-The combined receiver includes Airwolf's LTE/LoRa/GPS PHY integrations and is distributed under AGPL-3.0-or-later. It remains a separate process from the Electron application. The native source archive includes `native/iio`, the exact libiio source archive, dependency notices and `scripts/prepare-iio.mjs`. Other application files retain their existing license.
+The combined receiver includes Airwolf's LTE/LoRa/GPS PHY integrations and is distributed under AGPL-3.0-or-later. It remains a separate process from the Electron application. The native source archive includes `native/iio`, the exact libiio source archive, dependency notices and `scripts/prepare-iio.mjs`. Other application files are under the BSD 3-Clause License unless their header says otherwise.
